@@ -1,0 +1,1544 @@
+{
+  "generated_at": "2026-04-27T23:23:21.455247+00:00",
+  "pipeline_run_id": "5725d67a9c61",
+  "kpis": {
+    "total_readings": 868513,
+    "cities": 50,
+    "stations_active": 165,
+    "states": 21,
+    "avg_aqi": 144.4,
+    "max_aqi": 709.0,
+    "avg_pm25": 65.0,
+    "avg_pm10": 130.3,
+    "avg_temp": 25.0,
+    "date_from": "2023-01-01",
+    "date_to": "2024-12-31"
+  },
+  "city_rankings": [
+    {
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "readings": 15836,
+      "avg_aqi": 276.0,
+      "max_aqi": 709.0,
+      "avg_pm25": 124.4,
+      "avg_pm10": 248.0,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Delhi",
+      "state": "Delhi",
+      "readings": 63127,
+      "avg_aqi": 260.1,
+      "max_aqi": 696.0,
+      "avg_pm25": 117.3,
+      "avg_pm10": 234.6,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Gurgaon",
+      "state": "Haryana",
+      "readings": 20943,
+      "avg_aqi": 254.1,
+      "max_aqi": 646.0,
+      "avg_pm25": 114.2,
+      "avg_pm10": 228.9,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Noida",
+      "state": "Uttar Pradesh",
+      "readings": 15771,
+      "avg_aqi": 252.4,
+      "max_aqi": 627.0,
+      "avg_pm25": 114.1,
+      "avg_pm10": 228.0,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Faridabad",
+      "state": "Haryana",
+      "readings": 15757,
+      "avg_aqi": 233.0,
+      "max_aqi": 596.0,
+      "avg_pm25": 105.1,
+      "avg_pm10": 210.3,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "readings": 21094,
+      "avg_aqi": 230.7,
+      "max_aqi": 587.0,
+      "avg_pm25": 103.7,
+      "avg_pm10": 207.1,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Patna",
+      "state": "Bihar",
+      "readings": 21105,
+      "avg_aqi": 219.4,
+      "max_aqi": 585.0,
+      "avg_pm25": 98.9,
+      "avg_pm10": 197.8,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "readings": 26345,
+      "avg_aqi": 214.0,
+      "max_aqi": 556.0,
+      "avg_pm25": 96.2,
+      "avg_pm10": 192.6,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "readings": 15738,
+      "avg_aqi": 214.0,
+      "max_aqi": 574.0,
+      "avg_pm25": 96.2,
+      "avg_pm10": 192.2,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Muzaffarpur",
+      "state": "Bihar",
+      "readings": 10472,
+      "avg_aqi": 202.3,
+      "max_aqi": 484.0,
+      "avg_pm25": 91.4,
+      "avg_pm10": 182.6,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Agra",
+      "state": "Uttar Pradesh",
+      "readings": 15743,
+      "avg_aqi": 198.9,
+      "max_aqi": 493.0,
+      "avg_pm25": 89.4,
+      "avg_pm10": 178.8,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Gaya",
+      "state": "Bihar",
+      "readings": 10457,
+      "avg_aqi": 180.2,
+      "max_aqi": 428.0,
+      "avg_pm25": 81.4,
+      "avg_pm10": 162.9,
+      "avg_temp": 25.1
+    },
+    {
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "readings": 36944,
+      "avg_aqi": 167.7,
+      "max_aqi": 450.0,
+      "avg_pm25": 75.5,
+      "avg_pm10": 151.1,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Howrah",
+      "state": "West Bengal",
+      "readings": 10546,
+      "avg_aqi": 162.4,
+      "max_aqi": 379.0,
+      "avg_pm25": 73.0,
+      "avg_pm10": 146.4,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Ludhiana",
+      "state": "Punjab",
+      "readings": 15774,
+      "avg_aqi": 154.6,
+      "max_aqi": 375.0,
+      "avg_pm25": 69.6,
+      "avg_pm10": 139.3,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "readings": 21112,
+      "avg_aqi": 153.9,
+      "max_aqi": 391.0,
+      "avg_pm25": 69.3,
+      "avg_pm10": 138.8,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Amritsar",
+      "state": "Punjab",
+      "readings": 15775,
+      "avg_aqi": 152.0,
+      "max_aqi": 378.0,
+      "avg_pm25": 68.5,
+      "avg_pm10": 136.9,
+      "avg_temp": 25.1
+    },
+    {
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "readings": 26291,
+      "avg_aqi": 142.9,
+      "max_aqi": 358.0,
+      "avg_pm25": 64.2,
+      "avg_pm10": 128.5,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Jodhpur",
+      "state": "Rajasthan",
+      "readings": 10533,
+      "avg_aqi": 139.5,
+      "max_aqi": 341.0,
+      "avg_pm25": 62.6,
+      "avg_pm10": 124.9,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Jalandhar",
+      "state": "Punjab",
+      "readings": 10526,
+      "avg_aqi": 134.8,
+      "max_aqi": 326.0,
+      "avg_pm25": 60.7,
+      "avg_pm10": 121.3,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "readings": 21064,
+      "avg_aqi": 134.5,
+      "max_aqi": 303.0,
+      "avg_pm25": 60.5,
+      "avg_pm10": 121.4,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "readings": 15827,
+      "avg_aqi": 131.8,
+      "max_aqi": 321.0,
+      "avg_pm25": 59.5,
+      "avg_pm10": 118.9,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "readings": 10493,
+      "avg_aqi": 131.7,
+      "max_aqi": 312.0,
+      "avg_pm25": 59.2,
+      "avg_pm10": 118.5,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "readings": 15793,
+      "avg_aqi": 126.0,
+      "max_aqi": 283.0,
+      "avg_pm25": 56.8,
+      "avg_pm10": 113.8,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "readings": 42133,
+      "avg_aqi": 119.5,
+      "max_aqi": 291.0,
+      "avg_pm25": 53.7,
+      "avg_pm10": 107.5,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Surat",
+      "state": "Gujarat",
+      "readings": 15810,
+      "avg_aqi": 113.5,
+      "max_aqi": 251.0,
+      "avg_pm25": 51.0,
+      "avg_pm10": 101.9,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "readings": 15805,
+      "avg_aqi": 111.6,
+      "max_aqi": 267.0,
+      "avg_pm25": 50.2,
+      "avg_pm10": 100.9,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Guwahati",
+      "state": "Assam",
+      "readings": 15791,
+      "avg_aqi": 106.7,
+      "max_aqi": 253.0,
+      "avg_pm25": 48.2,
+      "avg_pm10": 96.6,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "readings": 15811,
+      "avg_aqi": 102.0,
+      "max_aqi": 248.0,
+      "avg_pm25": 46.0,
+      "avg_pm10": 92.0,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Siliguri",
+      "state": "West Bengal",
+      "readings": 10534,
+      "avg_aqi": 98.4,
+      "max_aqi": 217.0,
+      "avg_pm25": 44.3,
+      "avg_pm10": 88.9,
+      "avg_temp": 24.9
+    },
+    {
+      "city": "Pune",
+      "state": "Maharashtra",
+      "readings": 31590,
+      "avg_aqi": 95.0,
+      "max_aqi": 224.0,
+      "avg_pm25": 42.9,
+      "avg_pm10": 86.1,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Vadodara",
+      "state": "Gujarat",
+      "readings": 10526,
+      "avg_aqi": 90.7,
+      "max_aqi": 208.0,
+      "avg_pm25": 40.9,
+      "avg_pm10": 82.1,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Aurangabad",
+      "state": "Maharashtra",
+      "readings": 10545,
+      "avg_aqi": 87.5,
+      "max_aqi": 228.0,
+      "avg_pm25": 39.6,
+      "avg_pm10": 79.3,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Rajkot",
+      "state": "Gujarat",
+      "readings": 10537,
+      "avg_aqi": 84.0,
+      "max_aqi": 204.0,
+      "avg_pm25": 37.8,
+      "avg_pm10": 75.7,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Warangal",
+      "state": "Telangana",
+      "readings": 10495,
+      "avg_aqi": 83.6,
+      "max_aqi": 211.0,
+      "avg_pm25": 37.6,
+      "avg_pm10": 75.5,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "readings": 10510,
+      "avg_aqi": 83.5,
+      "max_aqi": 181.0,
+      "avg_pm25": 37.8,
+      "avg_pm10": 76.2,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "readings": 26368,
+      "avg_aqi": 82.6,
+      "max_aqi": 207.0,
+      "avg_pm25": 37.2,
+      "avg_pm10": 74.8,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "readings": 15781,
+      "avg_aqi": 82.3,
+      "max_aqi": 187.0,
+      "avg_pm25": 37.2,
+      "avg_pm10": 74.6,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "readings": 31583,
+      "avg_aqi": 80.6,
+      "max_aqi": 205.0,
+      "avg_pm25": 36.3,
+      "avg_pm10": 72.8,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "readings": 26323,
+      "avg_aqi": 76.9,
+      "max_aqi": 181.0,
+      "avg_pm25": 34.5,
+      "avg_pm10": 69.4,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Nashik",
+      "state": "Maharashtra",
+      "readings": 10559,
+      "avg_aqi": 75.1,
+      "max_aqi": 195.0,
+      "avg_pm25": 34.0,
+      "avg_pm10": 68.2,
+      "avg_temp": 25.1
+    },
+    {
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "readings": 10523,
+      "avg_aqi": 74.8,
+      "max_aqi": 171.0,
+      "avg_pm25": 33.6,
+      "avg_pm10": 67.3,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Mysuru",
+      "state": "Karnataka",
+      "readings": 10573,
+      "avg_aqi": 74.8,
+      "max_aqi": 158.0,
+      "avg_pm25": 33.8,
+      "avg_pm10": 68.2,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Hubli",
+      "state": "Karnataka",
+      "readings": 10520,
+      "avg_aqi": 72.9,
+      "max_aqi": 171.0,
+      "avg_pm25": 33.0,
+      "avg_pm10": 66.1,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Mangaluru",
+      "state": "Karnataka",
+      "readings": 10552,
+      "avg_aqi": 70.3,
+      "max_aqi": 149.0,
+      "avg_pm25": 31.8,
+      "avg_pm10": 64.0,
+      "avg_temp": 24.9
+    },
+    {
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "readings": 10536,
+      "avg_aqi": 61.4,
+      "max_aqi": 152.0,
+      "avg_pm25": 27.7,
+      "avg_pm10": 56.1,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "readings": 10522,
+      "avg_aqi": 55.9,
+      "max_aqi": 131.0,
+      "avg_pm25": 25.3,
+      "avg_pm10": 51.2,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "readings": 10495,
+      "avg_aqi": 54.2,
+      "max_aqi": 114.0,
+      "avg_pm25": 24.6,
+      "avg_pm10": 49.7,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "readings": 10550,
+      "avg_aqi": 48.7,
+      "max_aqi": 116.0,
+      "avg_pm25": 22.0,
+      "avg_pm10": 44.5,
+      "avg_temp": 25.0
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "readings": 10475,
+      "avg_aqi": 38.5,
+      "max_aqi": 83.0,
+      "avg_pm25": 17.6,
+      "avg_pm10": 36.1,
+      "avg_temp": 25.0
+    }
+  ],
+  "state_rankings": [
+    {
+      "state": "Delhi",
+      "cities": 1,
+      "readings": 63127,
+      "avg_aqi": 260.1,
+      "avg_pm25": 117.3
+    },
+    {
+      "state": "Haryana",
+      "cities": 2,
+      "readings": 36700,
+      "avg_aqi": 245.1,
+      "avg_pm25": 110.3
+    },
+    {
+      "state": "Uttar Pradesh",
+      "cities": 6,
+      "readings": 110527,
+      "avg_aqi": 229.4,
+      "avg_pm25": 103.3
+    },
+    {
+      "state": "Bihar",
+      "cities": 3,
+      "readings": 42034,
+      "avg_aqi": 205.4,
+      "avg_pm25": 92.7
+    },
+    {
+      "state": "West Bengal",
+      "cities": 3,
+      "readings": 58024,
+      "avg_aqi": 154.1,
+      "avg_pm25": 69.4
+    },
+    {
+      "state": "Rajasthan",
+      "cities": 2,
+      "readings": 31645,
+      "avg_aqi": 149.1,
+      "avg_pm25": 67.1
+    },
+    {
+      "state": "Punjab",
+      "cities": 3,
+      "readings": 42075,
+      "avg_aqi": 148.7,
+      "avg_pm25": 66.9
+    },
+    {
+      "state": "Chandigarh",
+      "cities": 1,
+      "readings": 15827,
+      "avg_aqi": 131.8,
+      "avg_pm25": 59.5
+    },
+    {
+      "state": "Jharkhand",
+      "cities": 1,
+      "readings": 10493,
+      "avg_aqi": 131.7,
+      "avg_pm25": 59.2
+    },
+    {
+      "state": "Chhattisgarh",
+      "cities": 1,
+      "readings": 15793,
+      "avg_aqi": 126.0,
+      "avg_pm25": 56.8
+    },
+    {
+      "state": "Madhya Pradesh",
+      "cities": 2,
+      "readings": 36869,
+      "avg_aqi": 124.7,
+      "avg_pm25": 56.1
+    },
+    {
+      "state": "Gujarat",
+      "cities": 4,
+      "readings": 63164,
+      "avg_aqi": 117.0,
+      "avg_pm25": 52.6
+    },
+    {
+      "state": "Assam",
+      "cities": 1,
+      "readings": 15791,
+      "avg_aqi": 106.7,
+      "avg_pm25": 48.2
+    },
+    {
+      "state": "Maharashtra",
+      "cities": 5,
+      "readings": 110638,
+      "avg_aqi": 102.7,
+      "avg_pm25": 46.3
+    },
+    {
+      "state": "Uttarakhand",
+      "cities": 1,
+      "readings": 10510,
+      "avg_aqi": 83.5,
+      "avg_pm25": 37.8
+    },
+    {
+      "state": "Telangana",
+      "cities": 2,
+      "readings": 36863,
+      "avg_aqi": 82.9,
+      "avg_pm25": 37.3
+    },
+    {
+      "state": "Andhra Pradesh",
+      "cities": 1,
+      "readings": 15781,
+      "avg_aqi": 82.3,
+      "avg_pm25": 37.2
+    },
+    {
+      "state": "Karnataka",
+      "cities": 4,
+      "readings": 63228,
+      "avg_aqi": 76.6,
+      "avg_pm25": 34.6
+    },
+    {
+      "state": "Tamil Nadu",
+      "cities": 4,
+      "readings": 57904,
+      "avg_aqi": 69.9,
+      "avg_pm25": 31.4
+    },
+    {
+      "state": "Himachal Pradesh",
+      "cities": 1,
+      "readings": 10550,
+      "avg_aqi": 48.7,
+      "avg_pm25": 22.0
+    },
+    {
+      "state": "Kerala",
+      "cities": 2,
+      "readings": 20970,
+      "avg_aqi": 46.3,
+      "avg_pm25": 21.1
+    }
+  ],
+  "monthly_trend": [
+    {
+      "reading_month": "2023-01",
+      "avg_aqi": 221.9,
+      "avg_pm25": 99.9,
+      "avg_pm10": 200.0,
+      "readings": 36741
+    },
+    {
+      "reading_month": "2023-02",
+      "avg_aqi": 184.0,
+      "avg_pm25": 82.7,
+      "avg_pm10": 165.2,
+      "readings": 33285
+    },
+    {
+      "reading_month": "2023-03",
+      "avg_aqi": 124.3,
+      "avg_pm25": 55.9,
+      "avg_pm10": 111.8,
+      "readings": 36883
+    },
+    {
+      "reading_month": "2023-04",
+      "avg_aqi": 124.2,
+      "avg_pm25": 56.0,
+      "avg_pm10": 111.9,
+      "readings": 35669
+    },
+    {
+      "reading_month": "2023-05",
+      "avg_aqi": 124.2,
+      "avg_pm25": 56.0,
+      "avg_pm10": 112.0,
+      "readings": 36874
+    },
+    {
+      "reading_month": "2023-06",
+      "avg_aqi": 72.9,
+      "avg_pm25": 33.0,
+      "avg_pm10": 66.3,
+      "readings": 35580
+    },
+    {
+      "reading_month": "2023-07",
+      "avg_aqi": 72.7,
+      "avg_pm25": 32.9,
+      "avg_pm10": 66.2,
+      "readings": 36832
+    },
+    {
+      "reading_month": "2023-08",
+      "avg_aqi": 72.8,
+      "avg_pm25": 33.0,
+      "avg_pm10": 66.4,
+      "readings": 36831
+    },
+    {
+      "reading_month": "2023-09",
+      "avg_aqi": 109.3,
+      "avg_pm25": 49.2,
+      "avg_pm10": 98.5,
+      "readings": 35623
+    },
+    {
+      "reading_month": "2023-10",
+      "avg_aqi": 183.8,
+      "avg_pm25": 82.9,
+      "avg_pm10": 165.9,
+      "readings": 36778
+    },
+    {
+      "reading_month": "2023-11",
+      "avg_aqi": 222.1,
+      "avg_pm25": 100.0,
+      "avg_pm10": 200.0,
+      "readings": 35594
+    },
+    {
+      "reading_month": "2023-12",
+      "avg_aqi": 222.2,
+      "avg_pm25": 100.1,
+      "avg_pm10": 200.0,
+      "readings": 36844
+    },
+    {
+      "reading_month": "2024-01",
+      "avg_aqi": 222.1,
+      "avg_pm25": 99.8,
+      "avg_pm10": 199.8,
+      "readings": 36798
+    },
+    {
+      "reading_month": "2024-02",
+      "avg_aqi": 183.9,
+      "avg_pm25": 82.9,
+      "avg_pm10": 166.0,
+      "readings": 34468
+    },
+    {
+      "reading_month": "2024-03",
+      "avg_aqi": 123.9,
+      "avg_pm25": 55.7,
+      "avg_pm10": 111.3,
+      "readings": 36783
+    },
+    {
+      "reading_month": "2024-04",
+      "avg_aqi": 124.1,
+      "avg_pm25": 55.9,
+      "avg_pm10": 112.0,
+      "readings": 35725
+    },
+    {
+      "reading_month": "2024-05",
+      "avg_aqi": 124.2,
+      "avg_pm25": 55.9,
+      "avg_pm10": 111.9,
+      "readings": 36841
+    },
+    {
+      "reading_month": "2024-06",
+      "avg_aqi": 72.6,
+      "avg_pm25": 32.8,
+      "avg_pm10": 66.1,
+      "readings": 35701
+    },
+    {
+      "reading_month": "2024-07",
+      "avg_aqi": 73.0,
+      "avg_pm25": 33.1,
+      "avg_pm10": 66.7,
+      "readings": 36810
+    },
+    {
+      "reading_month": "2024-08",
+      "avg_aqi": 72.6,
+      "avg_pm25": 32.9,
+      "avg_pm10": 66.3,
+      "readings": 36812
+    },
+    {
+      "reading_month": "2024-09",
+      "avg_aqi": 109.4,
+      "avg_pm25": 49.1,
+      "avg_pm10": 98.4,
+      "readings": 35616
+    },
+    {
+      "reading_month": "2024-10",
+      "avg_aqi": 184.1,
+      "avg_pm25": 82.9,
+      "avg_pm10": 165.9,
+      "readings": 36863
+    },
+    {
+      "reading_month": "2024-11",
+      "avg_aqi": 222.4,
+      "avg_pm25": 100.1,
+      "avg_pm10": 200.0,
+      "readings": 35607
+    },
+    {
+      "reading_month": "2024-12",
+      "avg_aqi": 222.4,
+      "avg_pm25": 100.1,
+      "avg_pm10": 200.5,
+      "readings": 36955
+    }
+  ],
+  "seasonal_analysis": [
+    {
+      "season": "Winter",
+      "avg_aqi": 210.1,
+      "avg_pm25": 94.6,
+      "avg_pm10": 189.2,
+      "avg_temp": 15.0,
+      "readings": 215091
+    },
+    {
+      "season": "Summer",
+      "avg_aqi": 124.1,
+      "avg_pm25": 55.9,
+      "avg_pm10": 111.8,
+      "avg_temp": 31.6,
+      "readings": 218775
+    },
+    {
+      "season": "Monsoon",
+      "avg_aqi": 81.8,
+      "avg_pm25": 36.9,
+      "avg_pm10": 74.2,
+      "avg_temp": 27.5,
+      "readings": 289805
+    },
+    {
+      "season": "Post-Monsoon",
+      "avg_aqi": 202.8,
+      "avg_pm25": 91.3,
+      "avg_pm10": 182.7,
+      "avg_temp": 25.0,
+      "readings": 144842
+    }
+  ],
+  "hourly_pattern": [
+    {
+      "hour": 0,
+      "avg_aqi": 135.8,
+      "avg_pm25": 61.2,
+      "readings": 108586
+    },
+    {
+      "hour": 3,
+      "avg_aqi": 95.0,
+      "avg_pm25": 43.0,
+      "readings": 108609
+    },
+    {
+      "hour": 6,
+      "avg_aqi": 135.8,
+      "avg_pm25": 61.2,
+      "readings": 108663
+    },
+    {
+      "hour": 9,
+      "avg_aqi": 163.2,
+      "avg_pm25": 73.5,
+      "readings": 108520
+    },
+    {
+      "hour": 12,
+      "avg_aqi": 135.9,
+      "avg_pm25": 61.3,
+      "readings": 108544
+    },
+    {
+      "hour": 15,
+      "avg_aqi": 136.0,
+      "avg_pm25": 61.2,
+      "readings": 108446
+    },
+    {
+      "hour": 18,
+      "avg_aqi": 176.9,
+      "avg_pm25": 79.6,
+      "readings": 108643
+    },
+    {
+      "hour": 21,
+      "avg_aqi": 176.9,
+      "avg_pm25": 79.6,
+      "readings": 108502
+    }
+  ],
+  "aqi_distribution": [
+    {
+      "aqi_category": "Good",
+      "readings": 96689,
+      "pct": 11.1
+    },
+    {
+      "aqi_category": "Satisfactory",
+      "readings": 266989,
+      "pct": 30.7
+    },
+    {
+      "aqi_category": "Moderate",
+      "readings": 324223,
+      "pct": 37.3
+    },
+    {
+      "aqi_category": "Poor",
+      "readings": 102076,
+      "pct": 11.8
+    },
+    {
+      "aqi_category": "Very Poor",
+      "readings": 45537,
+      "pct": 5.2
+    },
+    {
+      "aqi_category": "Severe",
+      "readings": 32999,
+      "pct": 3.8
+    }
+  ],
+  "pollutant_by_city": [
+    {
+      "city": "Ghaziabad",
+      "pm25": 124.4,
+      "pm10": 248.0,
+      "no2": 55.1,
+      "so2": 27.6,
+      "co": 3.46,
+      "o3": 52.5
+    },
+    {
+      "city": "Delhi",
+      "pm25": 117.3,
+      "pm10": 234.6,
+      "no2": 52.1,
+      "so2": 26.0,
+      "co": 3.26,
+      "o3": 52.5
+    },
+    {
+      "city": "Gurgaon",
+      "pm25": 114.2,
+      "pm10": 228.9,
+      "no2": 50.9,
+      "so2": 25.4,
+      "co": 3.18,
+      "o3": 52.6
+    },
+    {
+      "city": "Noida",
+      "pm25": 114.1,
+      "pm10": 228.0,
+      "no2": 50.4,
+      "so2": 25.3,
+      "co": 3.15,
+      "o3": 52.3
+    },
+    {
+      "city": "Faridabad",
+      "pm25": 105.1,
+      "pm10": 210.3,
+      "no2": 46.3,
+      "so2": 23.3,
+      "co": 2.91,
+      "o3": 52.4
+    },
+    {
+      "city": "Kanpur",
+      "pm25": 103.7,
+      "pm10": 207.1,
+      "no2": 46.1,
+      "so2": 23.0,
+      "co": 2.89,
+      "o3": 52.5
+    },
+    {
+      "city": "Patna",
+      "pm25": 98.9,
+      "pm10": 197.8,
+      "no2": 43.9,
+      "so2": 21.9,
+      "co": 2.74,
+      "o3": 52.5
+    },
+    {
+      "city": "Lucknow",
+      "pm25": 96.2,
+      "pm10": 192.6,
+      "no2": 42.7,
+      "so2": 21.4,
+      "co": 2.67,
+      "o3": 52.6
+    },
+    {
+      "city": "Varanasi",
+      "pm25": 96.2,
+      "pm10": 192.2,
+      "no2": 42.9,
+      "so2": 21.4,
+      "co": 2.68,
+      "o3": 52.4
+    },
+    {
+      "city": "Muzaffarpur",
+      "pm25": 91.4,
+      "pm10": 182.6,
+      "no2": 40.6,
+      "so2": 20.3,
+      "co": 2.53,
+      "o3": 52.5
+    },
+    {
+      "city": "Agra",
+      "pm25": 89.4,
+      "pm10": 178.8,
+      "no2": 39.7,
+      "so2": 19.8,
+      "co": 2.48,
+      "o3": 52.5
+    },
+    {
+      "city": "Gaya",
+      "pm25": 81.4,
+      "pm10": 162.9,
+      "no2": 36.0,
+      "so2": 18.0,
+      "co": 2.25,
+      "o3": 52.5
+    },
+    {
+      "city": "Kolkata",
+      "pm25": 75.5,
+      "pm10": 151.1,
+      "no2": 33.5,
+      "so2": 16.8,
+      "co": 2.1,
+      "o3": 52.5
+    },
+    {
+      "city": "Howrah",
+      "pm25": 73.0,
+      "pm10": 146.4,
+      "no2": 32.7,
+      "so2": 16.3,
+      "co": 2.02,
+      "o3": 52.5
+    },
+    {
+      "city": "Ludhiana",
+      "pm25": 69.6,
+      "pm10": 139.3,
+      "no2": 30.9,
+      "so2": 15.4,
+      "co": 1.93,
+      "o3": 52.5
+    }
+  ],
+  "worst_days": [
+    {
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "reading_date": "2023-11-27",
+      "daily_aqi": 490.0,
+      "pm25": 203.9
+    },
+    {
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "reading_date": "2023-01-25",
+      "daily_aqi": 489.0,
+      "pm25": 223.0
+    },
+    {
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "reading_date": "2023-12-09",
+      "daily_aqi": 487.0,
+      "pm25": 227.0
+    },
+    {
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "reading_date": "2023-01-05",
+      "daily_aqi": 486.0,
+      "pm25": 232.4
+    },
+    {
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "reading_date": "2024-01-26",
+      "daily_aqi": 486.0,
+      "pm25": 234.1
+    },
+    {
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "reading_date": "2024-11-25",
+      "daily_aqi": 486.0,
+      "pm25": 228.1
+    },
+    {
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "reading_date": "2023-12-23",
+      "daily_aqi": 485.0,
+      "pm25": 220.7
+    },
+    {
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "reading_date": "2023-11-08",
+      "daily_aqi": 484.0,
+      "pm25": 225.7
+    },
+    {
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "reading_date": "2023-12-05",
+      "daily_aqi": 484.0,
+      "pm25": 215.3
+    },
+    {
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "reading_date": "2024-11-20",
+      "daily_aqi": 484.0,
+      "pm25": 220.2
+    }
+  ],
+  "best_days": [
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "reading_date": "2023-06-03",
+      "daily_aqi": 19.0,
+      "pm25": 11.9
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "reading_date": "2023-06-20",
+      "daily_aqi": 19.0,
+      "pm25": 10.6
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "reading_date": "2023-08-01",
+      "daily_aqi": 19.0,
+      "pm25": 13.7
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "reading_date": "2024-07-22",
+      "daily_aqi": 19.0,
+      "pm25": 14.2
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "reading_date": "2024-08-01",
+      "daily_aqi": 19.0,
+      "pm25": 10.0
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "reading_date": "2024-08-23",
+      "daily_aqi": 19.0,
+      "pm25": 12.7
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "reading_date": "2023-06-12",
+      "daily_aqi": 20.0,
+      "pm25": 5.6
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "reading_date": "2023-06-18",
+      "daily_aqi": 20.0,
+      "pm25": 8.4
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "reading_date": "2023-07-06",
+      "daily_aqi": 20.0,
+      "pm25": 8.5
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "reading_date": "2023-07-08",
+      "daily_aqi": 20.0,
+      "pm25": 9.1
+    }
+  ],
+  "weekday_analysis": [
+    {
+      "day_name": "Monday",
+      "avg_aqi": 145.0,
+      "readings": 124647
+    },
+    {
+      "day_name": "Tuesday",
+      "avg_aqi": 145.7,
+      "readings": 124830
+    },
+    {
+      "day_name": "Wednesday",
+      "avg_aqi": 144.3,
+      "readings": 123622
+    },
+    {
+      "day_name": "Thursday",
+      "avg_aqi": 143.6,
+      "readings": 123657
+    },
+    {
+      "day_name": "Friday",
+      "avg_aqi": 143.8,
+      "readings": 123609
+    },
+    {
+      "day_name": "Saturday",
+      "avg_aqi": 143.4,
+      "readings": 123496
+    },
+    {
+      "day_name": "Sunday",
+      "avg_aqi": 145.0,
+      "readings": 124652
+    }
+  ],
+  "time_slot_analysis": [
+    {
+      "time_slot": "Late Night",
+      "avg_aqi": 122.2,
+      "avg_pm25": 55.1,
+      "readings": 325858
+    },
+    {
+      "time_slot": "Morning Rush",
+      "avg_aqi": 163.2,
+      "avg_pm25": 73.5,
+      "readings": 108520
+    },
+    {
+      "time_slot": "Midday",
+      "avg_aqi": 135.9,
+      "avg_pm25": 61.2,
+      "readings": 216990
+    },
+    {
+      "time_slot": "Evening Rush",
+      "avg_aqi": 176.9,
+      "avg_pm25": 79.6,
+      "readings": 108643
+    },
+    {
+      "time_slot": "Night",
+      "avg_aqi": 176.9,
+      "avg_pm25": 79.6,
+      "readings": 108502
+    }
+  ],
+  "station_type_analysis": [
+    {
+      "station_type": "CAAQMS",
+      "avg_aqi": 150.8,
+      "readings": 247421
+    },
+    {
+      "station_type": "Continuous",
+      "avg_aqi": 144.4,
+      "readings": 210619
+    },
+    {
+      "station_type": "Manual",
+      "avg_aqi": 141.0,
+      "readings": 199925
+    },
+    {
+      "station_type": "NAAQMS",
+      "avg_aqi": 140.2,
+      "readings": 210548
+    }
+  ],
+  "area_type_analysis": [
+    {
+      "area_type": "Traffic",
+      "avg_aqi": 157.9,
+      "avg_pm25": 71.2,
+      "readings": 189620
+    },
+    {
+      "area_type": "Commercial",
+      "avg_aqi": 149.7,
+      "avg_pm25": 67.4,
+      "readings": 131327
+    },
+    {
+      "area_type": "Industrial",
+      "avg_aqi": 148.9,
+      "avg_pm25": 67.0,
+      "readings": 184498
+    },
+    {
+      "area_type": "Rural",
+      "avg_aqi": 134.5,
+      "avg_pm25": 60.6,
+      "readings": 173605
+    },
+    {
+      "area_type": "Residential",
+      "avg_aqi": 132.0,
+      "avg_pm25": 59.5,
+      "readings": 189463
+    }
+  ],
+  "weather_correlation": [
+    {
+      "temp_range": "<15\u00b0C",
+      "avg_aqi": 209.9,
+      "avg_pm25": 94.5,
+      "readings": 106549
+    },
+    {
+      "temp_range": "15-25\u00b0C",
+      "avg_aqi": 157.2,
+      "avg_pm25": 70.8,
+      "readings": 323704
+    },
+    {
+      "temp_range": "25-35\u00b0C",
+      "avg_aqi": 122.9,
+      "avg_pm25": 55.4,
+      "readings": 328505
+    },
+    {
+      "temp_range": "35\u00b0C+",
+      "avg_aqi": 107.3,
+      "avg_pm25": 48.3,
+      "readings": 109755
+    }
+  ],
+  "wind_correlation": [
+    {
+      "wind_cat": "Calm (<5)",
+      "avg_aqi": 144.9,
+      "readings": 193870
+    },
+    {
+      "wind_cat": "Light (5-10)",
+      "avg_aqi": 144.4,
+      "readings": 403074
+    },
+    {
+      "wind_cat": "Moderate (10-15)",
+      "avg_aqi": 144.0,
+      "readings": 236022
+    },
+    {
+      "wind_cat": "Strong (15+)",
+      "avg_aqi": 144.7,
+      "readings": 35547
+    }
+  ],
+  "yearly_comparison": [
+    {
+      "year": 2023,
+      "avg_aqi": 144.3,
+      "avg_pm25": 65.0,
+      "readings": 433534
+    },
+    {
+      "year": 2024,
+      "avg_aqi": 144.5,
+      "avg_pm25": 65.1,
+      "readings": 434979
+    }
+  ],
+  "seasonal_top_cities": {
+    "Monsoon": [
+      {
+        "season": "Monsoon",
+        "city": "Ghaziabad",
+        "avg_aqi": 139.4
+      },
+      {
+        "season": "Monsoon",
+        "city": "Delhi",
+        "avg_aqi": 131.0
+      },
+      {
+        "season": "Monsoon",
+        "city": "Gurgaon",
+        "avg_aqi": 130.7
+      },
+      {
+        "season": "Monsoon",
+        "city": "Noida",
+        "avg_aqi": 128.6
+      },
+      {
+        "season": "Monsoon",
+        "city": "Faridabad",
+        "avg_aqi": 121.8
+      }
+    ],
+    "Post-Monsoon": [
+      {
+        "season": "Post-Monsoon",
+        "city": "Ghaziabad",
+        "avg_aqi": 412.7
+      },
+      {
+        "season": "Post-Monsoon",
+        "city": "Delhi",
+        "avg_aqi": 389.6
+      },
+      {
+        "season": "Post-Monsoon",
+        "city": "Gurgaon",
+        "avg_aqi": 376.8
+      },
+      {
+        "season": "Post-Monsoon",
+        "city": "Noida",
+        "avg_aqi": 375.9
+      },
+      {
+        "season": "Post-Monsoon",
+        "city": "Faridabad",
+        "avg_aqi": 342.6
+      }
+    ],
+    "Summer": [
+      {
+        "season": "Summer",
+        "city": "Ghaziabad",
+        "avg_aqi": 210.9
+      },
+      {
+        "season": "Summer",
+        "city": "Gurgaon",
+        "avg_aqi": 198.5
+      },
+      {
+        "season": "Summer",
+        "city": "Delhi",
+        "avg_aqi": 198.4
+      },
+      {
+        "season": "Summer",
+        "city": "Noida",
+        "avg_aqi": 195.8
+      },
+      {
+        "season": "Summer",
+        "city": "Faridabad",
+        "avg_aqi": 184.9
+      }
+    ],
+    "Winter": [
+      {
+        "season": "Winter",
+        "city": "Ghaziabad",
+        "avg_aqi": 433.2
+      },
+      {
+        "season": "Winter",
+        "city": "Delhi",
+        "avg_aqi": 409.3
+      },
+      {
+        "season": "Winter",
+        "city": "Gurgaon",
+        "avg_aqi": 395.3
+      },
+      {
+        "season": "Winter",
+        "city": "Noida",
+        "avg_aqi": 393.6
+      },
+      {
+        "season": "Winter",
+        "city": "Faridabad",
+        "avg_aqi": 358.1
+      }
+    ]
+  },
+  "data_quality": {
+    "total_rows": 868513,
+    "valid_rows": 868513,
+    "quarantined_rows": 0,
+    "issues": {
+      "null_aqi": 0,
+      "negative_pollutant": 0,
+      "invalid_station": 0,
+      "invalid_ts": 0,
+      "extreme_aqi": 0
+    },
+    "dq_pass_rate": 100.0,
+    "checked_at": "2026-04-27T23:23:03.084296+00:00"
+  }
+}

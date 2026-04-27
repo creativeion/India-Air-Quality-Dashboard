@@ -1,0 +1,15 @@
+# Generated data (too large for GitHub)
+data/raw/
+data/warehouse.db
+data/warehouse.db-shm
+data/warehouse.db-wal
+
+# Keep metrics and logs (small, useful for demo)
+!data/metrics.json
+!data/pipeline_log.json
+!data/dq_report.json
+
+# Python
+__pycache__/
+*.pyc
+.DS_Store

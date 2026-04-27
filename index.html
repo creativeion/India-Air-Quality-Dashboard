@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇮🇳 India AQI Dashboard — Ayan Agrawal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+:root { --aqi-good: #00b050; --aqi-sat: #92d050; --aqi-mod: #ffff00; --aqi-poor: #ff9900; --aqi-vpoor: #ff0000; --aqi-severe: #c00000; }
+body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+.card { border-radius: 16px; transition: transform 0.2s, box-shadow 0.2s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+.dark .card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+.chart-box { position: relative; height: 320px; }
+canvas { max-height: 320px; }
+.fade-in { animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+.loading-pulse { animation: pulse 1.5s infinite; }
+.tab-btn { position: relative; padding: 12px 4px; font-size: 14px; white-space: nowrap; }
+.tab-btn.active { color: #3b82f6; font-weight: 600; }
+.tab-btn.active::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:#3b82f6; border-radius:3px 3px 0 0; }
+.aqi-good { background: var(--aqi-good); } .aqi-sat { background: var(--aqi-sat); }
+.aqi-mod { background: var(--aqi-mod); color:#333; } .aqi-poor { background: var(--aqi-poor); }
+.aqi-vpoor { background: var(--aqi-vpoor); } .aqi-severe { background: var(--aqi-severe); }
+.search-input { transition: all 0.2s; }
+.search-input:focus { box-shadow: 0 0 0 3px rgba(59,130,246,0.3); }
+.badge { display:inline-block; padding:2px 10px; border-radius:9999px; font-size:12px; font-weight:600; }
+.scroll-top { position:fixed; bottom:24px; right:24px; z-index:99; opacity:0; transition:opacity 0.3s; }
+.scroll-top.visible { opacity:1; }
+</style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+<!-- HERO -->
+<header class="bg-gradient-to-br from-emerald-700 via-teal-800 to-cyan-900 text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10" style="background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><circle cx=%2230%22 cy=%2230%22 r=%222%22 fill=%22white%22/></svg>');"></div>
+  <div class="max-w-7xl mx-auto px-6 py-14 relative">
+    <div class="flex items-center justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-4xl font-extrabold tracking-tight flex items-center gap-3">
+          <span class="text-5xl">🇮🇳</span> India Air Quality Dashboard
+        </h1>
+        <p class="text-teal-200 mt-2 text-lg">Big Data ETL Pipeline</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="badge bg-white/15 border border-white/20">Python</span>
+          <span class="badge bg-white/15 border border-white/20">SQL</span>
+          <span class="badge bg-white/15 border border-white/20">Star Schema</span>
+          <span class="badge bg-white/15 border border-white/20">Data Quality</span>
+          <span class="badge bg-yellow-500/20 border border-yellow-400/30 text-yellow-200">AWS Glue</span>
+          <span class="badge bg-yellow-500/20 border border-yellow-400/30 text-yellow-200">Athena</span>
+          <span class="badge bg-yellow-500/20 border border-yellow-400/30 text-yellow-200">Redshift</span>
+          <span class="badge bg-green-500/20 border border-green-400/30 text-green-200">CPCB Data</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" class="bg-white/10 hover:bg-white/20 rounded-full p-3 transition" title="Toggle dark mode">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+    <div class="mt-6 bg-white/5 border border-white/10 rounded-xl p-3 inline-block text-sm">
+      <span class="text-teal-300">Run:</span> <span id="run-id" class="font-mono text-teal-100">—</span>
+      <span class="mx-2 text-teal-500">|</span>
+      <span class="text-teal-300">Period:</span> <span id="date-range" class="text-teal-100">—</span>
+      <span class="mx-2 text-teal-500">|</span>
+      <span class="text-teal-300">Generated:</span> <span id="gen-at" class="text-teal-100">—</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="bg-white dark:bg-gray-800 shadow sticky top-0 z-50 transition-colors">
+  <div class="max-w-7xl mx-auto px-6 flex gap-4 overflow-x-auto" id="nav">
+    <button class="tab-btn active" data-tab="overview">📊 Overview</button>
+    <button class="tab-btn" data-tab="cities">🏙️ Cities</button>
+    <button class="tab-btn" data-tab="trends">📈 Trends</button>
+    <button class="tab-btn" data-tab="pollutants">🧪 Pollutants</button>
+    <button class="tab-btn" data-tab="weather">🌤️ Weather</button>
+    <button class="tab-btn" data-tab="pipeline">⚙️ Pipeline</button>
+    <button class="tab-btn" data-tab="arch">🏗️ Architecture</button>
+  </div>
+</nav>
+
+<!-- AQI Legend Bar -->
+<div class="max-w-7xl mx-auto px-6 mt-4">
+  <div class="flex rounded-xl overflow-hidden text-xs font-bold text-center text-white">
+    <div class="flex-1 py-1.5 aqi-good">Good (0-50)</div>
+    <div class="flex-1 py-1.5 aqi-sat">Satisfactory (51-100)</div>
+    <div class="flex-1 py-1.5 aqi-mod">Moderate (101-200)</div>
+    <div class="flex-1 py-1.5 aqi-poor">Poor (201-300)</div>
+    <div class="flex-1 py-1.5 aqi-vpoor">Very Poor (301-400)</div>
+    <div class="flex-1 py-1.5 aqi-severe">Severe (401+)</div>
+  </div>
+</div>
+
+<main class="max-w-7xl mx-auto px-6 py-6" id="main">
+  <p class="text-center text-xl loading-pulse text-gray-400 py-20" id="loading">Loading pipeline data...</p>
+</main>
+
+<button class="scroll-top bg-blue-600 text-white rounded-full p-3 shadow-lg hover:bg-blue-700" id="scroll-top" title="Back to top">↑</button>
+
+</body>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// GLOBALS
+// ═══════════════════════════════════════════════════════════════
+let D = null;
+const charts = {};
+const $ = id => document.getElementById(id);
+const fmt = n => n != null ? Number(n).toLocaleString() : '—';
+const AQI_COLORS = { Good:'#00b050', Satisfactory:'#92d050', Moderate:'#ffff00', Poor:'#ff9900', 'Very Poor':'#ff0000', Severe:'#c00000' };
+const CHART_COLORS = ['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#ec4899','#06b6d4','#f97316','#14b8a6','#a855f7'];
+
+function aqiColor(val) {
+  if (val <= 50) return AQI_COLORS.Good;
+  if (val <= 100) return AQI_COLORS.Satisfactory;
+  if (val <= 200) return AQI_COLORS.Moderate;
+  if (val <= 300) return AQI_COLORS.Poor;
+  if (val <= 400) return AQI_COLORS['Very Poor'];
+  return AQI_COLORS.Severe;
+}
+function aqiBadge(val, cat) {
+  return `<span class="inline-block px-2 py-0.5 rounded-full text-xs font-bold text-white" style="background:${aqiColor(val)}">${val} — ${cat || ''}</span>`;
+}
+
+// Dark mode
+const html = document.documentElement;
+let dark = localStorage.getItem('dark') === 'true';
+if (dark) html.classList.add('dark');
+$('theme-icon').textContent = dark ? '☀️' : '🌙';
+$('theme-toggle').onclick = () => {
+  dark = !dark; localStorage.setItem('dark', dark);
+  html.classList.toggle('dark'); $('theme-icon').textContent = dark ? '☀️' : '🌙';
+  // Rebuild charts with new colors
+  if (D) setTimeout(buildCharts, 50);
+};
+
+// Scroll to top
+window.addEventListener('scroll', () => {
+  $('scroll-top').classList.toggle('visible', window.scrollY > 400);
+});
+$('scroll-top').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('[data-section]').forEach(s => s.classList.add('hidden'));
+    const sec = document.querySelector(`[data-section="${btn.dataset.tab}"]`);
+    if (sec) { sec.classList.remove('hidden'); sec.classList.add('fade-in'); }
+  });
+});
+
+function makeChart(id, cfg) {
+  const el = document.getElementById(id); if (!el) return;
+  if (charts[id]) charts[id].destroy();
+  const isDark = html.classList.contains('dark');
+  cfg.options = cfg.options || {};
+  cfg.options.responsive = true;
+  cfg.options.maintainAspectRatio = false;
+  cfg.options.plugins = cfg.options.plugins || {};
+  cfg.options.plugins.legend = cfg.options.plugins.legend || {};
+  cfg.options.plugins.legend.labels = { color: isDark ? '#ccc' : '#555', font: { family: 'Inter' } };
+  if (cfg.options.scales) {
+    Object.values(cfg.options.scales).forEach(s => { s.ticks = s.ticks || {}; s.ticks.color = isDark ? '#aaa' : '#666'; s.grid = s.grid || {}; s.grid.color = isDark ? '#333' : '#eee'; });
+  }
+  charts[id] = new Chart(el, cfg);
+}
+
+function table(headers, rows, fmts) {
+  const isDark = html.classList.contains('dark');
+  const hbg = isDark ? 'bg-gray-700' : 'bg-gray-100';
+  const rbg = isDark ? 'hover:bg-gray-700' : 'hover:bg-gray-50';
+  const border = isDark ? 'border-gray-700' : 'border-gray-100';
+  const ths = headers.map(h => `<th class="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider">${h}</th>`).join('');
+  const trs = rows.map(row => {
+    const tds = row.map((v,i) => `<td class="px-3 py-2 text-sm">${fmts && fmts[i] ? fmts[i](v) : v}</td>`).join('');
+    return `<tr class="${rbg} border-t ${border}">${tds}</tr>`;
+  }).join('');
+  return `<div class="overflow-x-auto"><table class="w-full"><thead class="${hbg}"><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+}
+</script>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════════
+function render(data) {
+  D = data;
+  const k = data.kpis, dq = data.data_quality;
+  $('run-id').textContent = data.pipeline_run_id;
+  $('date-range').textContent = `${k.date_from} → ${k.date_to}`;
+  $('gen-at').textContent = new Date(data.generated_at).toLocaleString();
+
+  const cardCls = 'card bg-white dark:bg-gray-800 shadow-md p-5';
+
+  $('main').innerHTML = `
+
+  <!-- ═══ OVERVIEW ═══ -->
+  <section data-section="overview" class="fade-in">
+    <h2 class="text-2xl font-bold mb-5">📊 Overview</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      ${[
+        ['Total Readings', fmt(k.total_readings), '📡', 'blue'],
+        ['Cities Monitored', k.cities, '🏙️', 'emerald'],
+        ['Active Stations', k.stations_active, '📍', 'purple'],
+        ['States Covered', k.states, '🗺️', 'amber'],
+        ['Avg AQI', aqiBadge(k.avg_aqi, ''), 'raw', 'teal'],
+        ['Max AQI Recorded', aqiBadge(k.max_aqi, ''), 'raw', 'red'],
+        ['Avg PM2.5', k.avg_pm25 + ' µg/m³', '🌫️', 'orange'],
+        ['DQ Pass Rate', dq.dq_pass_rate + '%', '✅', 'green'],
+      ].map(([label, val, icon, color]) => `
+        <div class="${cardCls}">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">${label}</span>
+            ${icon !== 'raw' ? `<span class="text-lg">${icon}</span>` : ''}
+          </div>
+          <p class="text-xl font-bold ${icon === 'raw' ? '' : `text-${color}-600 dark:text-${color}-400`}">${val}</p>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5 mb-5">
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">AQI Category Distribution</h3><div class="chart-box"><canvas id="c-aqi-dist"></canvas></div></div>
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">Seasonal AQI Pattern</h3><div class="chart-box"><canvas id="c-seasonal"></canvas></div></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">Monthly AQI Trend</h3><div class="chart-box"><canvas id="c-monthly"></canvas></div></div>
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">Hourly AQI Pattern</h3><div class="chart-box"><canvas id="c-hourly"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ CITIES ═══ -->
+  <section data-section="cities" class="hidden fade-in">
+    <h2 class="text-2xl font-bold mb-4">🏙️ City Rankings</h2>
+    <div class="mb-4">
+      <input type="text" id="city-search" placeholder="🔍 Search city..." class="search-input w-full md:w-80 px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-800 focus:outline-none" />
+    </div>
+    <div class="${cardCls} mb-5" id="city-table-wrap">
+      ${table(
+        ['#','City','State','Avg AQI','Max AQI','PM2.5','PM10','Readings'],
+        data.city_rankings.map((r,i) => [i+1, r.city, r.state, r.avg_aqi, r.max_aqi, r.avg_pm25, r.avg_pm10, r.readings]),
+        [null, null, null, v => aqiBadge(v,''), v => aqiBadge(v,''), v => v+' µg/m³', v => v+' µg/m³', fmt]
+      )}
+    </div>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">Top 15 Most Polluted Cities</h3><div class="chart-box"><canvas id="c-city-rank"></canvas></div></div>
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">State-wise Average AQI</h3><div class="chart-box"><canvas id="c-state"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ TRENDS ═══ -->
+  <section data-section="trends" class="hidden fade-in">
+    <h2 class="text-2xl font-bold mb-5">📈 Trends & Patterns</h2>
+    <div class="grid md:grid-cols-2 gap-5 mb-5">
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">Day of Week</h3><div class="chart-box"><canvas id="c-weekday"></canvas></div></div>
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">Time of Day Slots</h3><div class="chart-box"><canvas id="c-timeslot"></canvas></div></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5 mb-5">
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">Year-over-Year</h3><div class="chart-box"><canvas id="c-yearly"></canvas></div></div>
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">Station Area Type</h3><div class="chart-box"><canvas id="c-area"></canvas></div></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="${cardCls}">
+        <h3 class="font-semibold mb-3">🏆 Worst Air Quality Days</h3>
+        ${table(['City','State','Date','Daily AQI','PM2.5'],
+          data.worst_days.map(r => [r.city, r.state, r.reading_date, r.daily_aqi, r.pm25]),
+          [null, null, null, v => aqiBadge(v,''), v => v+' µg/m³']
+        )}
+      </div>
+      <div class="${cardCls}">
+        <h3 class="font-semibold mb-3">🌿 Best Air Quality Days</h3>
+        ${table(['City','State','Date','Daily AQI','PM2.5'],
+          data.best_days.map(r => [r.city, r.state, r.reading_date, r.daily_aqi, r.pm25]),
+          [null, null, null, v => aqiBadge(v,''), v => v+' µg/m³']
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ POLLUTANTS ═══ -->
+  <section data-section="pollutants" class="hidden fade-in">
+    <h2 class="text-2xl font-bold mb-5">🧪 Pollutant Analysis</h2>
+    <div class="${cardCls} mb-5">
+      <h3 class="font-semibold mb-3">Pollutant Levels by City (Top 15)</h3>
+      <div class="chart-box" style="height:400px"><canvas id="c-pollutants"></canvas></div>
+    </div>
+    <div class="${cardCls}">
+      <h3 class="font-semibold mb-3">Detailed Pollutant Table</h3>
+      ${table(['City','PM2.5','PM10','NO₂','SO₂','CO','O₃'],
+        data.pollutant_by_city.map(r => [r.city, r.pm25, r.pm10, r.no2, r.so2, r.co, r.o3]),
+        [null, v=>v+' µg/m³', v=>v+' µg/m³', v=>v+' µg/m³', v=>v+' µg/m³', v=>v+' mg/m³', v=>v+' µg/m³']
+      )}
+    </div>
+  </section>
+
+  <!-- ═══ WEATHER ═══ -->
+  <section data-section="weather" class="hidden fade-in">
+    <h2 class="text-2xl font-bold mb-5">🌤️ Weather Correlation</h2>
+    <div class="grid md:grid-cols-2 gap-5 mb-5">
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">Temperature vs AQI</h3><div class="chart-box"><canvas id="c-temp"></canvas></div></div>
+      <div class="${cardCls}"><h3 class="font-semibold mb-3">Wind Speed vs AQI</h3><div class="chart-box"><canvas id="c-wind"></canvas></div></div>
+    </div>
+    <div class="${cardCls}">
+      <h3 class="font-semibold mb-3">Key Insight</h3>
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+        Lower temperatures (winter) correlate with higher AQI due to temperature inversions trapping pollutants near the surface.
+        Higher wind speeds help disperse pollutants, resulting in lower AQI readings. Monsoon rains act as natural air scrubbers,
+        significantly reducing particulate matter levels across all Indian cities.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ PIPELINE ═══ -->
+  <section data-section="pipeline" class="hidden fade-in">
+    <h2 class="text-2xl font-bold mb-5">⚙️ Pipeline & Data Quality</h2>
+    <div class="grid grid-cols-3 gap-4 mb-5">
+      <div class="${cardCls} text-center"><p class="text-xs text-gray-400 uppercase">Total Rows</p><p class="text-2xl font-bold text-blue-600 dark:text-blue-400">${fmt(dq.total_rows)}</p></div>
+      <div class="${cardCls} text-center"><p class="text-xs text-gray-400 uppercase">Valid</p><p class="text-2xl font-bold text-green-600 dark:text-green-400">${fmt(dq.valid_rows)}</p></div>
+      <div class="${cardCls} text-center"><p class="text-xs text-gray-400 uppercase">Quarantined</p><p class="text-2xl font-bold text-red-600 dark:text-red-400">${fmt(dq.quarantined_rows)}</p></div>
+    </div>
+    ${dq.issues ? `<div class="${cardCls} mb-5"><h3 class="font-semibold mb-3">DQ Issues</h3>${table(['Issue','Count'],
+      Object.entries(dq.issues).filter(([_,v])=>v>0).map(([k,v])=>[k.replace(/_/g,' '),v]),[null,fmt])}</div>` : ''}
+    <div class="${cardCls}"><h3 class="font-semibold mb-3">Pipeline Stage Log</h3>
+      <div class="space-y-2">${(data.pipeline_stages || []).map(s => `
+        <div class="flex items-start gap-3 fade-in">
+          <span>${s.status==='success'?'✅':s.status==='warning'?'⚠️':'❌'}</span>
+          <div><p class="font-semibold text-sm">${s.stage.toUpperCase()}</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">${s.detail}</p>
+          <p class="text-xs text-gray-400">${new Date(s.timestamp).toLocaleTimeString()}</p></div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ARCHITECTURE ═══ -->
+  <section data-section="arch" class="hidden fade-in">
+    <h2 class="text-2xl font-bold mb-5">🏗️ Architecture</h2>
+    <div class="grid md:grid-cols-2 gap-5 mb-5">
+      <div class="${cardCls}">
+        <h3 class="font-semibold mb-3">Local Pipeline (This Demo)</h3>
+        <div class="bg-gray-900 rounded-xl p-5 text-green-400 font-mono text-sm leading-relaxed">
+<pre>generate_data.py (Simulates CPCB API)
+  │  50 cities · 160+ stations · 500K+ rows
+  ▼
+etl_pipeline.py
+  ├─ EXTRACT  → CSV reader
+  ├─ VALIDATE → DQ checks + quarantine
+  ├─ TRANSFORM → season, time_slot, health
+  ├─ LOAD → SQLite star schema
+  │   ├─ fact_readings
+  │   ├─ dim_stations
+  │   └─ dim_cities
+  ├─ ANALYTICS → 20 SQL queries
+  └─ OUTPUT → metrics.json
+  ▼
+index.html (Chart.js dashboard)</pre>
+        </div>
+      </div>
+      <div class="${cardCls}">
+        <h3 class="font-semibold mb-3">AWS Production Equivalent</h3>
+        <div class="bg-gray-900 rounded-xl p-5 text-yellow-400 font-mono text-sm leading-relaxed">
+<pre>CPCB API / data.gov.in → S3 (raw zone)
+  │  Triggered by EventBridge schedule
+  ▼
+AWS Glue PySpark ETL Job
+  ├─ Glue DQ Framework (DQDL rules)
+  ├─ Spark transforms + broadcast joins
+  ├─ Write to Apache Iceberg tables on S3
+  │   ├─ iceberg.fact_readings (partitioned)
+  │   ├─ iceberg.dim_stations
+  │   └─ iceberg.dim_cities
+  ▼
+Amazon Athena / Redshift Spectrum
+  ├─ SQL analytics on Iceberg
+  └─ Materialized views
+  ▼
+Amazon QuickSight Dashboard
+  ├─ SPICE dataset (scheduled refresh)
+  └─ Embedded dashboards
+  ▼
+Orchestrated by MWAA (Airflow DAGs)
+  └─ CloudWatch alerts + SNS</pre>
+        </div>
+      </div>
+    </div>
+    <div class="${cardCls} mb-5">
+      <h3 class="font-semibold mb-3">Skills Matrix</h3>
+      ${table(['Skill','This Project','AWS Production'],
+        [['Data Ingestion','CSV / simulated API','S3 + EventBridge + Glue Crawlers'],
+         ['File Format','CSV → SQLite','Parquet / Iceberg on S3'],
+         ['Data Quality','Custom validation + quarantine','Glue DQ Framework (DQDL)'],
+         ['Transformation','Python enrichment','Glue PySpark / Spark SQL'],
+         ['Data Modeling','Star schema (fact + dims)','Iceberg tables, partitioned'],
+         ['SQL Analytics','20 aggregation queries','Athena / Redshift Spectrum'],
+         ['Orchestration','Sequential Python','MWAA (Airflow) DAGs'],
+         ['Observability','Pipeline logs + DQ reports','CloudWatch + SNS alerts'],
+         ['Visualization','Chart.js + dark mode','Amazon QuickSight'],
+        ])}
+    </div>
+    <div class="${cardCls}">
+      <h3 class="font-semibold mb-3">Quick Start</h3>
+      <div class="bg-gray-900 rounded-xl p-5 font-mono text-sm">
+        <p class="text-gray-400"># 1. Generate realistic AQI dataset</p>
+        <p class="text-green-400 mb-2">python3 generate_data.py</p>
+        <p class="text-gray-400"># 2. Run the ETL pipeline</p>
+        <p class="text-green-400 mb-2">python3 etl_pipeline.py</p>
+        <p class="text-gray-400"># 3. Launch dashboard</p>
+        <p class="text-green-400">python3 -m http.server 8080</p>
+        <p class="text-gray-500 mt-1"># Open http://localhost:8080</p>
+      </div>
+    </div>
+  </section>
+  `;
+
+  // City search
+  const searchInput = document.getElementById('city-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', e => {
+      const q = e.target.value.toLowerCase();
+      const wrap = document.getElementById('city-table-wrap');
+      const filtered = data.city_rankings.filter(r => r.city.toLowerCase().includes(q) || r.state.toLowerCase().includes(q));
+      wrap.innerHTML = table(
+        ['#','City','State','Avg AQI','Max AQI','PM2.5','PM10','Readings'],
+        filtered.map((r,i) => [i+1, r.city, r.state, r.avg_aqi, r.max_aqi, r.avg_pm25, r.avg_pm10, r.readings]),
+        [null, null, null, v => aqiBadge(v,''), v => aqiBadge(v,''), v => v+' µg/m³', v => v+' µg/m³', fmt]
+      );
+    });
+  }
+
+  setTimeout(buildCharts, 100);
+}
+</script>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// CHARTS
+// ═══════════════════════════════════════════════════════════════
+function buildCharts() {
+  if (!D) return;
+
+  // AQI Distribution — doughnut
+  makeChart('c-aqi-dist', {
+    type: 'doughnut',
+    data: {
+      labels: D.aqi_distribution.map(r => r.aqi_category),
+      datasets: [{ data: D.aqi_distribution.map(r => r.readings),
+        backgroundColor: D.aqi_distribution.map(r => AQI_COLORS[r.aqi_category] || '#999') }]
+    },
+    options: { cutout: '55%', plugins: { legend: { position: 'right' } } }
+  });
+
+  // Seasonal — bar
+  makeChart('c-seasonal', {
+    type: 'bar',
+    data: {
+      labels: D.seasonal_analysis.map(r => r.season),
+      datasets: [
+        { label: 'Avg AQI', data: D.seasonal_analysis.map(r => r.avg_aqi), backgroundColor: D.seasonal_analysis.map(r => aqiColor(r.avg_aqi)), borderRadius: 8 },
+      ]
+    },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+
+  // Monthly trend — line
+  makeChart('c-monthly', {
+    type: 'line',
+    data: {
+      labels: D.monthly_trend.map(r => r.reading_month),
+      datasets: [
+        { label: 'AQI', data: D.monthly_trend.map(r => r.avg_aqi), borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.1)', fill: true, tension: 0.3 },
+        { label: 'PM2.5', data: D.monthly_trend.map(r => r.avg_pm25), borderColor: '#f59e0b', backgroundColor: 'transparent', tension: 0.3 },
+      ]
+    },
+    options: { scales: { y: { beginAtZero: false } } }
+  });
+
+  // Hourly — bar
+  makeChart('c-hourly', {
+    type: 'bar',
+    data: {
+      labels: D.hourly_pattern.map(r => r.hour + ':00'),
+      datasets: [{ label: 'Avg AQI', data: D.hourly_pattern.map(r => r.avg_aqi),
+        backgroundColor: D.hourly_pattern.map(r => aqiColor(r.avg_aqi)), borderRadius: 4 }]
+    },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false } } }
+  });
+
+  // City rankings — horizontal bar (top 15)
+  const top15 = D.city_rankings.slice(0, 15);
+  makeChart('c-city-rank', {
+    type: 'bar',
+    data: {
+      labels: top15.map(r => r.city),
+      datasets: [{ label: 'Avg AQI', data: top15.map(r => r.avg_aqi),
+        backgroundColor: top15.map(r => aqiColor(r.avg_aqi)), borderRadius: 6 }]
+    },
+    options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+  });
+
+  // State — horizontal bar
+  const states = D.state_rankings.slice(0, 15);
+  makeChart('c-state', {
+    type: 'bar',
+    data: {
+      labels: states.map(r => r.state),
+      datasets: [{ label: 'Avg AQI', data: states.map(r => r.avg_aqi),
+        backgroundColor: states.map(r => aqiColor(r.avg_aqi)), borderRadius: 6 }]
+    },
+    options: { indexAxis: 'y', plugins: { legend: { display: false } } }
+  });
+
+  // Weekday
+  makeChart('c-weekday', {
+    type: 'bar',
+    data: {
+      labels: D.weekday_analysis.map(r => r.day_name),
+      datasets: [{ label: 'Avg AQI', data: D.weekday_analysis.map(r => r.avg_aqi),
+        backgroundColor: CHART_COLORS, borderRadius: 8 }]
+    },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false } } }
+  });
+
+  // Time slot
+  makeChart('c-timeslot', {
+    type: 'radar',
+    data: {
+      labels: D.time_slot_analysis.map(r => r.time_slot),
+      datasets: [
+        { label: 'Avg AQI', data: D.time_slot_analysis.map(r => r.avg_aqi), borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.15)' },
+        { label: 'PM2.5', data: D.time_slot_analysis.map(r => r.avg_pm25), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.1)' },
+      ]
+    }
+  });
+
+  // Yearly
+  makeChart('c-yearly', {
+    type: 'bar',
+    data: {
+      labels: D.yearly_comparison.map(r => r.year),
+      datasets: [
+        { label: 'Avg AQI', data: D.yearly_comparison.map(r => r.avg_aqi), backgroundColor: '#3b82f6', borderRadius: 8 },
+        { label: 'Avg PM2.5', data: D.yearly_comparison.map(r => r.avg_pm25), backgroundColor: '#f59e0b', borderRadius: 8 },
+      ]
+    },
+    options: { scales: { y: { beginAtZero: true } } }
+  });
+
+  // Area type
+  makeChart('c-area', {
+    type: 'doughnut',
+    data: {
+      labels: D.area_type_analysis.map(r => r.area_type),
+      datasets: [{ data: D.area_type_analysis.map(r => r.readings), backgroundColor: CHART_COLORS }]
+    },
+    options: { cutout: '50%' }
+  });
+
+  // Pollutants stacked bar
+  const pc = D.pollutant_by_city;
+  makeChart('c-pollutants', {
+    type: 'bar',
+    data: {
+      labels: pc.map(r => r.city),
+      datasets: [
+        { label: 'PM2.5', data: pc.map(r => r.pm25), backgroundColor: '#ef4444', borderRadius: 2 },
+        { label: 'PM10', data: pc.map(r => r.pm10), backgroundColor: '#f59e0b', borderRadius: 2 },
+        { label: 'NO₂', data: pc.map(r => r.no2), backgroundColor: '#3b82f6', borderRadius: 2 },
+        { label: 'SO₂', data: pc.map(r => r.so2), backgroundColor: '#8b5cf6', borderRadius: 2 },
+        { label: 'O₃', data: pc.map(r => r.o3), backgroundColor: '#10b981', borderRadius: 2 },
+      ]
+    },
+    options: { scales: { x: { stacked: true }, y: { stacked: true } } }
+  });
+
+  // Temperature vs AQI
+  makeChart('c-temp', {
+    type: 'bar',
+    data: {
+      labels: D.weather_correlation.map(r => r.temp_range),
+      datasets: [
+        { label: 'Avg AQI', data: D.weather_correlation.map(r => r.avg_aqi), backgroundColor: D.weather_correlation.map(r => aqiColor(r.avg_aqi)), borderRadius: 8 },
+      ]
+    },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+
+  // Wind vs AQI
+  makeChart('c-wind', {
+    type: 'bar',
+    data: {
+      labels: D.wind_correlation.map(r => r.wind_cat),
+      datasets: [
+        { label: 'Avg AQI', data: D.wind_correlation.map(r => r.avg_aqi), backgroundColor: D.wind_correlation.map(r => aqiColor(r.avg_aqi)), borderRadius: 8 },
+      ]
+    },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LOAD
+// ═══════════════════════════════════════════════════════════════
+fetch('data/metrics.json')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    // Load pipeline log for stage details
+    return fetch('data/pipeline_log.json').then(r => r.ok ? r.json() : {}).then(log => {
+      data.pipeline_stages = log.stages || [];
+      render(data);
+    }).catch(() => { data.pipeline_stages = []; render(data); });
+  })
+  .catch(err => {
+    $('loading').innerHTML = `
+      <div class="text-center py-16">
+        <p class="text-5xl mb-4">🇮🇳</p>
+        <p class="text-xl font-semibold mb-2">No pipeline data found</p>
+        <p class="text-gray-400 mb-6">Run the pipeline first:</p>
+        <div class="bg-gray-900 rounded-xl p-5 inline-block text-left font-mono text-sm">
+          <p class="text-green-400">python3 generate_data.py</p>
+          <p class="text-green-400">python3 etl_pipeline.py</p>
+          <p class="text-green-400">python3 -m http.server 8080</p>
+        </div>
+        <p class="text-xs text-red-400 mt-4">${err.message}</p>
+      </div>`;
+  });
+</script>
+</html>
