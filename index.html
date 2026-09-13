@@ -129,8 +129,13 @@ function aqiColor(val) {
   if (val <= 400) return AQI_COLORS['Very Poor'];
   return AQI_COLORS.Severe;
 }
+function aqiTextColor(val) {
+  // Light backgrounds (Satisfactory lime, Moderate yellow) need dark text for contrast
+  if (val > 50 && val <= 200) return '#1f2937';
+  return '#ffffff';
+}
 function aqiBadge(val, cat) {
-  return `<span class="inline-block px-2 py-0.5 rounded-full text-xs font-bold text-white" style="background:${aqiColor(val)}">${val} — ${cat || ''}</span>`;
+  return `<span class="inline-block px-2 py-0.5 rounded-full text-xs font-bold" style="background:${aqiColor(val)};color:${aqiTextColor(val)}">${val} — ${cat || ''}</span>`;
 }
 
 // Dark mode
@@ -612,11 +617,12 @@ function buildCharts() {
 // ═══════════════════════════════════════════════════════════════
 // LOAD
 // ═══════════════════════════════════════════════════════════════
-fetch('data/metrics.json')
+const _bust = '?v=' + Date.now();
+fetch('data/metrics.json' + _bust, { cache: 'no-store' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     // Load pipeline log for stage details
-    return fetch('data/pipeline_log.json').then(r => r.ok ? r.json() : {}).then(log => {
+    return fetch('data/pipeline_log.json' + _bust, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).then(log => {
       data.pipeline_stages = log.stages || [];
       render(data);
     }).catch(() => { data.pipeline_stages = []; render(data); });

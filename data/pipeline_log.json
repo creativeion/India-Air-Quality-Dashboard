@@ -1,59 +1,59 @@
 {
   "pipeline_name": "india_aqi_etl_v1",
-  "run_id": "5725d67a9c61",
-  "started_at": "2026-04-27T23:22:57.132965+00:00",
+  "run_id": "966bdf31be68",
+  "started_at": "2026-09-13T21:50:14.474233+00:00",
   "stages": [
     {
       "stage": "extract",
       "status": "success",
-      "timestamp": "2026-04-27T23:22:58.980413+00:00",
-      "detail": "Loaded 868,513 readings from CSV"
+      "timestamp": "2026-09-13T21:50:15.307123+00:00",
+      "detail": "Loaded 439,200 readings from CSV"
     },
     {
       "stage": "extract",
       "status": "success",
-      "timestamp": "2026-04-27T23:22:58.981204+00:00",
-      "detail": "Loaded 165 stations across 50 cities"
+      "timestamp": "2026-09-13T21:50:15.307871+00:00",
+      "detail": "Loaded 50 stations across 50 cities"
     },
     {
       "stage": "validate",
       "status": "success",
-      "timestamp": "2026-04-27T23:23:03.084265+00:00",
-      "detail": "868,513 passed | 0 quarantined (4.1s)"
+      "timestamp": "2026-09-13T21:50:17.200411+00:00",
+      "detail": "439,200 passed | 0 quarantined (1.9s)"
     },
     {
       "stage": "transform",
       "status": "success",
-      "timestamp": "2026-04-27T23:23:11.320176+00:00",
-      "detail": "Produced 868,513 enriched rows (8.2s)"
+      "timestamp": "2026-09-13T21:50:21.319032+00:00",
+      "detail": "Produced 439,200 enriched rows (4.1s)"
     },
     {
       "stage": "transform",
       "status": "success",
-      "timestamp": "2026-04-27T23:23:11.320208+00:00",
+      "timestamp": "2026-09-13T21:50:21.319044+00:00",
       "detail": "Added: season, time_slot, aqi_category, health_advice, geo coords"
     },
     {
       "stage": "load",
       "status": "success",
-      "timestamp": "2026-04-27T23:23:15.516246+00:00",
-      "detail": "Loaded 868,513 rows + dims + 8 indexes (4.2s)"
+      "timestamp": "2026-09-13T21:50:23.087204+00:00",
+      "detail": "Loaded 439,200 rows + dims + 8 indexes (1.8s)"
     },
     {
       "stage": "analytics",
       "status": "success",
-      "timestamp": "2026-04-27T23:23:21.456631+00:00",
-      "detail": "20 queries \u2192 data/metrics.json (5.9s)"
+      "timestamp": "2026-09-13T21:50:25.546351+00:00",
+      "detail": "20 queries \u2192 data/metrics.json (2.5s)"
     }
   ],
   "status": "success",
-  "completed_at": "2026-04-27T23:23:21.457518+00:00",
+  "completed_at": "2026-09-13T21:50:25.546884+00:00",
   "summary": {
-    "raw_rows": 868513,
-    "valid_rows": 868513,
-    "loaded_rows": 868513,
+    "raw_rows": 439200,
+    "valid_rows": 439200,
+    "loaded_rows": 439200,
     "cities": 50,
-    "stations": 165,
-    "avg_aqi": 144.4
+    "stations": 50,
+    "avg_aqi": 139.2
   }
 }

@@ -1,6 +1,6 @@
 {
-  "total_rows": 868513,
-  "valid_rows": 868513,
+  "total_rows": 439200,
+  "valid_rows": 439200,
   "quarantined_rows": 0,
   "issues": {
     "null_aqi": 0,
@@ -10,5 +10,5 @@
     "extreme_aqi": 0
   },
   "dq_pass_rate": 100.0,
-  "checked_at": "2026-04-27T23:23:03.084296+00:00"
+  "checked_at": "2026-09-13T21:50:17.200430+00:00"
 }
